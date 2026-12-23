@@ -1,6 +1,7 @@
 package dev.mateustpas.bff_task_scheduler.infrastructure.client;
 
 import dev.mateustpas.bff_task_scheduler.business.dto.in.EnderecoDTORequest;
+import dev.mateustpas.bff_task_scheduler.business.dto.in.LoginDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.TelefoneDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.UsuarioDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.out.EnderecoDTOResponse;
@@ -16,7 +17,7 @@ public interface UsuarioClient {
     UsuarioDTOResponse salvaUsuario(@RequestBody UsuarioDTORequest usuarioDTO);
 
     @PostMapping("/login")
-    String login(@RequestBody UsuarioDTORequest usuarioDTO);
+    String login(@RequestBody LoginDTORequest usuarioDTO);
 
     @GetMapping
     UsuarioDTOResponse buscaUsuarioPorEmail(@RequestParam("email") String email,

@@ -1,6 +1,7 @@
 package dev.mateustpas.bff_task_scheduler.business;
 
 import dev.mateustpas.bff_task_scheduler.business.dto.in.EnderecoDTORequest;
+import dev.mateustpas.bff_task_scheduler.business.dto.in.LoginDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.TelefoneDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.UsuarioDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.out.EnderecoDTOResponse;
@@ -21,7 +22,7 @@ public class UsuarioService {
         return usuarioClient.salvaUsuario(usuarioDTO);
     }
 
-    public String loginUsuario(UsuarioDTORequest usuarioDTO) {
+    public String loginUsuario(LoginDTORequest usuarioDTO) {
         return usuarioClient.login(usuarioDTO);
     }
 

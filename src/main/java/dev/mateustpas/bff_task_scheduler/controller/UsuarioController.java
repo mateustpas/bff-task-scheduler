@@ -2,6 +2,7 @@ package dev.mateustpas.bff_task_scheduler.controller;
 
 import dev.mateustpas.bff_task_scheduler.business.UsuarioService;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.EnderecoDTORequest;
+import dev.mateustpas.bff_task_scheduler.business.dto.in.LoginDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.TelefoneDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.in.UsuarioDTORequest;
 import dev.mateustpas.bff_task_scheduler.business.dto.out.EnderecoDTOResponse;
@@ -36,7 +37,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "200", description = "Usuário logado com sucesso")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
-    public String login(@RequestBody UsuarioDTORequest usuarioDTO) {
+    public String login(@RequestBody LoginDTORequest usuarioDTO) {
         return usuarioService.loginUsuario(usuarioDTO);
     }
 
