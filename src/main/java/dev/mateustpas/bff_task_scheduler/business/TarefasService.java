@@ -6,6 +6,7 @@ import dev.mateustpas.bff_task_scheduler.business.enums.StatusNotificacaoEnum;
 import dev.mateustpas.bff_task_scheduler.infrastructure.client.TarefasClient;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
