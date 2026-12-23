@@ -51,6 +51,8 @@ public class TarefasController {
     @Operation(summary = "Buscar Lista de Tarefas de Usuários por Email", description = "Busca tarefas cadastradas por email")
     @ApiResponse(responseCode = "200", description = "Tarefas encontradas")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
+    @ApiResponse(responseCode = "403", description = "Email não encontrado")
+    @ApiResponse(responseCode = "401", description = "Usuário não encontrado")
     public ResponseEntity<List<TarefasDTOResponse>> buscaTarefasPorEmail(@RequestHeader(name = "Authorization", required=false) String token) {
         return ResponseEntity.ok(tarefasService.buscaTarefasPorEmail(token));
     }
@@ -59,6 +61,8 @@ public class TarefasController {
     @Operation(summary = "Deletar Tarefas por ID", description = "Remove uma tarefa pelo identificador")
     @ApiResponse(responseCode = "200", description = "Tarefa removida com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
+    @ApiResponse(responseCode = "403", description = "Identificador(ID) da tarefa não encontrado")
+    @ApiResponse(responseCode = "401", description = "Usuário não encontrado")
     public ResponseEntity<Void> deletaTarefaPorId(@RequestParam("id") String id,
                                                   @RequestHeader(name = "Authorization", required=false) String token) {
         tarefasService.deletaTarefaPorId(id,token);
@@ -69,6 +73,8 @@ public class TarefasController {
     @Operation(summary = "Alterar o Status de uma Tarefa por ID", description = "Muda o status de uma tarefa pelo identificador")
     @ApiResponse(responseCode = "200", description = "Status da tarefa alterada com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
+    @ApiResponse(responseCode = "403", description = "Identificador(ID) da tarefa não encontrado")
+    @ApiResponse(responseCode = "401", description = "Usuário não encontrado")
     public ResponseEntity<TarefasDTOResponse> alteraStatusTarefa(@RequestParam("status") StatusNotificacaoEnum status,
                                                                  @RequestParam("id") String id,
                                                                  @RequestHeader(name = "Authorization", required=false) String token) {
@@ -79,6 +85,8 @@ public class TarefasController {
     @Operation(summary = "Atualizar Tarefas por ID", description = "Atualiza uma tarefa pelo identificador")
     @ApiResponse(responseCode = "200", description = "Tarefa atualizada com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
+    @ApiResponse(responseCode = "403", description = "Identificador(ID) da tarefa não encontrado")
+    @ApiResponse(responseCode = "401", description = "Usuário não encontrado")
     public ResponseEntity<TarefasDTOResponse> atualizaTarefa(@RequestBody TarefasDTORequest dto,
                                                              @RequestParam("id") String id,
                                                              @RequestHeader(name = "Authorization", required=false) String token) {
